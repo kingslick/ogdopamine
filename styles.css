@@ -556,7 +556,7 @@ cite { font-style: italic; }
     padding: 0.5rem 0 1rem;
   }
   .site-nav a { padding: 0.7rem 1.25rem; }
-  .nav-toggle:checked ~ .site-nav { display: flex; }
+  .nav-toggle:checked ~ .header-end .site-nav { display: flex; }
   .rise-title { font-size: clamp(3.6rem, 22vw, 5.4rem); }
   .feature-track { grid-template-columns: 1fr; }
   .section { padding: 3.6rem 0; }
@@ -698,4 +698,104 @@ cite { font-style: italic; }
     grid-template-areas: "art" "copy" "player";
   }
   .feature-art { max-width: 100%; }
+}
+
+
+/* Submit a Song — Loudman CTA in the header (always visible, including mobile) */
+.nav-cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 0.9rem;
+  border: 1px solid var(--gold-dim);
+  border-radius: 999px;
+  background: rgba(212, 175, 74, 0.1);
+  color: var(--gold-2);
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.nav-cta:hover {
+  color: #140f08;
+  background: linear-gradient(180deg, var(--gold-2), var(--gold));
+  border-color: #f6de8a;
+}
+
+.loudman-item {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.loudman-item .loudman-card {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  min-height: 0;
+}
+.loudman-item:hover {
+  border-color: var(--gold);
+}
+.submit-song-inline {
+  align-self: flex-start;
+  margin: 0 1.15rem 1rem;
+}
+
+@media (max-width: 700px) {
+  .header-inner {
+    gap: 0.6rem;
+  }
+  .wordmark {
+    order: 1;
+    margin-right: auto;
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+  }
+  .nav-cta {
+    order: 2;
+    padding: 0.38rem 0.7rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+  .nav-toggle-btn {
+    order: 3;
+    margin-left: 0.15rem;
+  }
+  .site-nav {
+    order: 4;
+  }
+}
+
+/* Keep the Submit a Song pill from inheriting the link-card look */
+.link-grid a.submit-song-inline {
+  flex-direction: row;
+  min-height: 0;
+  padding: 0.42rem 0.9rem;
+  background: rgba(212, 175, 74, 0.1);
+  border: 1px solid var(--gold-dim);
+  color: var(--gold-2);
+}
+.link-grid a.submit-song-inline:hover {
+  color: #140f08;
+  background: linear-gradient(180deg, var(--gold-2), var(--gold));
+  border-color: #f6de8a;
+}
+
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-left: auto;
+}
+
+@media (max-width: 700px) {
+  .header-end {
+    display: contents;
+  }
 }
