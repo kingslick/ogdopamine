@@ -799,3 +799,91 @@ cite { font-style: italic; }
     display: contents;
   }
 }
+
+
+/* Prompt Studio — Suno Instrument Prompt Studio */
+#prompt-studio { scroll-margin-top: var(--header-h); }
+.section[id] { scroll-margin-top: var(--header-h); }
+
+.prompt-studio-section {
+  background:
+    radial-gradient(70% 60% at 15% 0%, rgba(155, 124, 255, 0.10), transparent 60%),
+    radial-gradient(60% 50% at 90% 100%, rgba(212, 175, 74, 0.08), transparent 60%),
+    var(--bg-2);
+}
+
+.studio-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.studio-head h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.08;
+}
+.studio-head .lede { max-width: 42rem; }
+.studio-open { flex: 0 0 auto; }
+
+.studio-frame {
+  position: relative;
+  border: 1px solid rgba(212, 175, 74, 0.38);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0b0a08;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    0 0 60px rgba(212, 175, 74, 0.10),
+    0 0 90px rgba(155, 124, 255, 0.08);
+}
+.studio-frame iframe {
+  display: block;
+  width: 100%;
+  height: 820px;
+  border: 0;
+  background: #0b0a08;
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .site-nav { gap: 0.2rem 0.85rem; }
+  .site-nav a { font-size: 0.78rem; letter-spacing: 0.1em; }
+  .header-end { gap: 0.85rem; }
+}
+
+@media (max-width: 760px) {
+  .studio-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .studio-frame iframe { height: 640px; }
+}
+
+/* Tablets: the desktop nav no longer fits on one line beside the pill, so use the menu */
+@media (min-width: 701px) and (max-width: 899px) {
+  .nav-toggle-btn { display: flex; order: 3; }
+  .header-end { display: contents; }
+  .wordmark { order: 1; margin-right: auto; }
+  .header-end > .nav-cta { order: 2; margin-right: 0.75rem; }
+  .site-nav {
+    order: 4;
+    display: none;
+    position: absolute;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: rgba(7, 6, 5, 0.97);
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem 0 1rem;
+  }
+  .site-nav a { padding: 0.7rem 1.25rem; font-size: 0.82rem; letter-spacing: 0.14em; }
+  .nav-toggle:checked ~ .header-end .site-nav { display: flex; }
+}
